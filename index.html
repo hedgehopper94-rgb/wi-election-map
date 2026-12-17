@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="description" content="Unofficial Wisconsin election awareness map: upcoming offices, terms, election dates, and filing deadlines.">
-  <title>Wisconsin Election Awareness Map (unofficial)</title>
+  <title>Wisconsin Elections Interactive Map (unofficial)</title>
   <style>
 :root {
   --bg: #f4efe6;
@@ -573,6 +573,31 @@ h4.school-dist-name { font-family: var(--serif); font-size: 1.05rem; margin: 1re
 @media (max-width: 480px) { .solid-card { max-width: none; } .solid-legend { gap: 0.1rem 0.6rem; } }
 @media print { .solid-bar, .key { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 
+
+/* Embed support: these rules apply ONLY when the page is shown inside a frame (html.is-embedded).
+   Standalone appearance is unchanged. */
+html.is-embedded, html.is-embedded body { max-width: 100%; overflow-x: clip; }
+html.is-embedded .wrap, html.is-embedded .layout { min-width: 0; }
+html.is-embedded .panel, html.is-embedded .map-card, html.is-embedded .office-card, html.is-embedded .contact-card { min-width: 0; }
+html.is-embedded a, html.is-embedded dd, html.is-embedded p, html.is-embedded li { overflow-wrap: anywhere; }
+@media (max-width: 400px) {
+  html.is-embedded .wrap { padding-left: 0.75rem; padding-right: 0.75rem; }
+  html.is-embedded .layout { padding-left: 0.6rem; padding-right: 0.6rem; gap: 0.85rem; }
+  html.is-embedded header.app-header { padding-left: 0.85rem; padding-right: 0.85rem; }
+  html.is-embedded .panel-body { padding-left: 0.8rem; padding-right: 0.8rem; }
+}
+/* Frame sized to the full page height (optional auto-resize snippet): "Expand map" enlarges
+   the map in place instead of filling the frame, which would be many screens tall. */
+html.is-embedded.is-autosized .map-card.is-expanded {
+  position: static !important;
+  inset: auto;
+  z-index: auto;
+}
+html.is-embedded.is-autosized .map-card.is-expanded svg.map {
+  height: auto;
+  min-height: var(--weim-expand-h, 640px);
+}
+html.is-embedded.is-autosized body.map-expanded { overflow: visible; }
   </style>
 </head>
 <body>
@@ -582,7 +607,7 @@ h4.school-dist-name { font-family: var(--serif); font-size: 1.05rem; margin: 1re
     <div class="brand">
       <span class="brand-mark">Unofficial</span>
     </div>
-    <h1>Wisconsin Election Awareness Map (unofficial)</h1>
+    <h1>Wisconsin Elections Interactive Map (unofficial)</h1>
     <p class="lede">A guide to upcoming Wisconsin elections: offices, terms, election dates, and filing deadlines. It does not track who is running or whether a seat is open.</p>
     <div class="meta-row">
       <span>Last updated: <strong id="updated-on">December 14, 2026 (America/Chicago)</strong></span>
@@ -707,16 +732,16 @@ h4.school-dist-name { font-family: var(--serif); font-size: 1.05rem; margin: 1re
 
 <footer class="sources">
   <h2>Sources and limits</h2>
-  <p>Use this file as an awareness tool, then confirm dates and signature requirements with the <a href="https://elections.wi.gov/">Wisconsin Elections Commission</a> and the filing officer before you circulate nomination papers. Spring 2027 and Spring 2028 dates are taken from the published WEC calendar. Fall 2028, Spring 2029, and Fall 2030 dates are computed from statute and are labeled estimated until WEC publishes those calendars. Municipal and many county and school listings are from a draft research workbook and are incomplete; projections are not confirmed. Confirm with the clerk.</p>
+  <p>Use this file as an awareness tool, then confirm dates and signature requirements with the <a href="https://elections.wi.gov/" target="_blank" rel="noopener">Wisconsin Elections Commission</a> and the filing officer before you circulate nomination papers. Spring 2027 and Spring 2028 dates are taken from the published WEC calendar. Fall 2028, Spring 2029, and Fall 2030 dates are computed from statute and are labeled estimated until WEC publishes those calendars. Municipal and many county and school listings are from a draft research workbook and are incomplete; projections are not confirmed. Confirm with the clerk.</p>
   <ol>
-    <li>Wisconsin Elections Commission, 2027 Calendar of Election Events (November 2026 – January 2028), <a href="https://elections.wi.gov/resources/quick-reference-topics/2027-2028-election-calendar-dates-deadlines">2027–2028 election calendar page</a>.</li>
+    <li>Wisconsin Elections Commission, 2027 Calendar of Election Events (November 2026 – January 2028), <a href="https://elections.wi.gov/resources/quick-reference-topics/2027-2028-election-calendar-dates-deadlines" target="_blank" rel="noopener">2027–2028 election calendar page</a>.</li>
     <li>Wisconsin Elections Commission, Type A Notice and memo for the April 6, 2027 Spring Election (November 9, 2026).</li>
-    <li>Wisconsin Elections Commission, <a href="https://elections.wi.gov/candidates/state-candidates">State candidates</a> and ballot-access checklists.</li>
+    <li>Wisconsin Elections Commission, <a href="https://elections.wi.gov/candidates/state-candidates" target="_blank" rel="noopener">State candidates</a> and ballot-access checklists.</li>
     <li>Wis. Stat. §§ 5.02(5), (12s), (21), (22); 8.05; 8.10; 8.15; 8.25; and 59.20 (election definitions, nomination papers, and county officer terms).</li>
     <li>Wisconsin Constitution, article IV, § 5, and article VI, § 4.</li>
     <li>U.S. Census Bureau, 2023 county cartographic boundary file (cb_2023_us_county_20m), county-subdivision file (cb_2023_55_cousub_500k), and Vintage 2023 county population estimates.</li>
     <li>Wis. Stat. §§ 60.30, 61.19, 61.20, 61.23, and 62.09 (town, village, and city officers and terms).</li>
-    <li>Wisconsin Elections Commission, <a href="https://elections.wi.gov/clerks/directory">Directory of Wisconsin Clerks</a>, Municipal Clerks PDF updated October 22, 2026 (names, phones, addresses, and websites; no email addresses in the published PDF), updated where county and municipal clerk directories in the research workbook list newer details; emails appear only where an official page lists one. Confirm current contacts on <a href="https://myvote.wi.gov">MyVote</a>.</li>
+    <li>Wisconsin Elections Commission, <a href="https://elections.wi.gov/clerks/directory" target="_blank" rel="noopener">Directory of Wisconsin Clerks</a>, Municipal Clerks PDF updated October 22, 2026 (names, phones, addresses, and websites; no email addresses in the published PDF), updated where county and municipal clerk directories in the research workbook list newer details; emails appear only where an official page lists one. Confirm current contacts on <a href="https://myvote.wi.gov" target="_blank" rel="noopener">MyVote</a>.</li>
     <li>Draft research workbook, Edition 20, as of December 14, 2026 (ChatGPT-generated compilation of municipal, county, and school election records). Coverage is incomplete and most rows are projections or conjecture; no jurisdiction is certified complete. Embedded here for general information only — confirm every listing with the clerk.</li>
   </ol>
   <p>Partisan signature and deadline figures assume nomination papers for a recognized political party under Wis. Stat. § 8.15. Independent candidates use § 8.20 (different dates). This page does not load outside scripts, fonts, or tracking. You can copy the file onto a website or open it from a computer.</p>
@@ -2223,6 +2248,7 @@ const RECORDS = {"meta":{"source":"Draft research workbook, Edition 20, as of De
       try { window.scrollTo({ top: top, left: 0, behavior: "auto" }); }
       catch (err) { window.scrollTo(0, top); }
       try { target.scrollIntoView({ block: "start", behavior: "auto", inline: "nearest" }); } catch (err) {}
+      if (window.weimEmbedScrolledTo) { try { window.weimEmbedScrolledTo(target); } catch (err) {} }
     };
     run();
     // Defer: some browsers suppress scrolling that starts inside a click/pointerup handler.
@@ -2814,6 +2840,114 @@ const RECORDS = {"meta":{"source":"Draft research workbook, Edition 20, as of De
   }
 })();
 
+  </script>
+
+  <script>
+  /* Embed helper. Does nothing when the page is opened on its own.
+     When the page runs inside a frame (for example a NationBuilder page):
+       - marks <html> with class "is-embedded" (embed-only CSS above),
+       - posts { type: "weim-height", height } to the parent page whenever the content
+         height changes, so an optional parent script can resize the frame,
+       - posts { type: "weim-scroll", top } when the app scrolls to the details panel and
+         the frame itself cannot scroll (frame sized to full content height), so an
+         optional parent script can scroll the host page to that spot.
+     It never reads or navigates the parent page (no window.top, no frame access). */
+  (function () {
+    var embedded = false;
+    try { embedded = window.self !== window.parent; } catch (e) { embedded = true; }
+    if (!embedded) return;
+    var root = document.documentElement;
+    root.classList.add("is-embedded");
+
+    // Bottom of the visible content. document/body scrollHeight can't be used: when the
+    // frame is taller than the content they stay at the frame height, so it could never shrink.
+    function contentHeight() {
+      var b = document.body;
+      if (!b) return root.scrollHeight;
+      var y = window.pageYOffset || window.scrollY || 0;
+      var max = 0;
+      for (var i = 0; i < b.children.length; i++) {
+        var el = b.children[i];
+        var tag = el.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "LINK") continue;
+        var cs = getComputedStyle(el);
+        if (cs.display === "none" || cs.position === "fixed") continue;
+        var r = el.getBoundingClientRect();
+        if (r.height === 0 && r.width === 0) continue;
+        var bottom = r.bottom + y + (parseFloat(cs.marginBottom) || 0);
+        if (bottom > max) max = bottom;
+      }
+      max += parseFloat(getComputedStyle(b).paddingBottom) || 0;
+      return Math.ceil(max);
+    }
+    // True when the frame shows the whole page and is much taller than any real screen,
+    // i.e. the host page resized the frame to the content height.
+    function frameIsAutoSized() {
+      var foot = document.querySelector("footer.sources");
+      if (document.body.classList.contains("map-expanded") && root.classList.contains("is-autosized")) return true;
+      var fits = root.scrollHeight - window.innerHeight <= 8;
+      var tall = window.innerHeight > 2400;
+      return fits && tall;
+    }
+    function syncAutoSized() {
+      var auto = frameIsAutoSized();
+      if (auto) {
+        var svg = document.getElementById("wi-map");
+        var cur = svg ? svg.getBoundingClientRect().height : 420;
+        var h = Math.round(Math.min(1100, Math.max(640, cur * 1.6)));
+        root.style.setProperty("--weim-expand-h", h + "px");
+      }
+      root.classList.toggle("is-autosized", auto);
+    }
+    var lastHeight = -1;
+    function postHeight() {
+      var h = contentHeight();
+      if (h === lastHeight) return;
+      lastHeight = h;
+      try { window.parent.postMessage({ type: "weim-height", height: h }, "*"); } catch (e) {}
+    }
+    var queued = false;
+    function queueHeight() {
+      if (queued) return;
+      queued = true;
+      setTimeout(function () { queued = false; syncAutoSized(); postHeight(); }, 50);
+    }
+
+    window.weimEmbedScrolledTo = function (target) {
+      // Only when the frame shows the whole page (no scrollbar inside the frame).
+      if (root.scrollHeight - window.innerHeight > 8 && !root.classList.contains("is-autosized")) return;
+      var top = target.getBoundingClientRect().top + (window.pageYOffset || window.scrollY || 0) - 8;
+      try { window.parent.postMessage({ type: "weim-scroll", top: Math.max(0, Math.round(top)) }, "*"); } catch (e) {}
+    };
+
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(queueHeight);
+      if (document.body) ro.observe(document.body);
+      ro.observe(root);
+    }
+    window.addEventListener("load", queueHeight);
+    window.addEventListener("resize", queueHeight);
+    document.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest ? e.target.closest("#map-expand") : null;
+      if (!t) return;
+      // Let the app toggle first, then, if the map was enlarged in place, ask the host page to show it.
+      setTimeout(function () {
+        syncAutoSized();
+        queueHeight();
+        var card = document.querySelector(".map-card");
+        if (root.classList.contains("is-autosized") && card && card.classList.contains("is-expanded")) {
+          var top = card.getBoundingClientRect().top + (window.pageYOffset || window.scrollY || 0) - 8;
+          try { window.parent.postMessage({ type: "weim-scroll", top: Math.max(0, Math.round(top)) }, "*"); } catch (err) {}
+        }
+      }, 80);
+    }, true);
+    document.addEventListener("click", queueHeight, true);
+    document.addEventListener("change", queueHeight, true);
+    document.addEventListener("toggle", queueHeight, true);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueHeight);
+    queueHeight();
+    setTimeout(postHeight, 400);
+  })();
   </script>
 </body>
 </html>
